@@ -1,25 +1,24 @@
 <template>
   <div class="menu">
-    <button class="menu-toggle" type="button" :aria-expanded="isOpen" aria-label="Open navigation" @click="isOpen = !isOpen">
-      <font-awesome-icon :icon="['fas', isOpen ? 'xmark' : 'bars']" />
-    </button>
-    <nav :class="{ open: isOpen }">
+    <nav :style="{ '--menu-items': visibleMenuItems.length }">
       <router-link
       v-for="routeItem in visibleMenuItems"
       :key="routeItem.name"
       :to="{ name: routeItem.name }"
       class="menu-link"
       active-class="active"
-      @click="isOpen = false"
+      :aria-label="$t(`pages.${routeItem.name}.title.menu`)"
+      :title="$t(`pages.${routeItem.name}.title.menu`)"
     >
-      {{ $t(`pages.${routeItem.name}.title.menu`) }}
+      <font-awesome-icon class="menu-icon" :icon="['fas', iconFor(routeItem.name)]" />
+      <span>{{ $t(`pages.${routeItem.name}.title.menu`) }}</span>
     </router-link>
     </nav>
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 
 import { routes } from '@/router'
 import { isRouteAvailable } from '@/router/helpers.js'
@@ -41,12 +40,21 @@ const visibleMenuItems = computed(() => {
   return menuItemsRoutes
 })
 
-const isOpen = ref(false)
+function iconFor(routeName) {
+  return {
+    home: 'house',
+    cabinet: 'user',
+    sheet: 'calculator',
+    sheets: 'clock-rotate-left',
+    settings: 'gear',
+    about: 'circle-info'
+  }[routeName] || 'circle'
+}
 </script>
 
 <style lang="scss" scoped>
 .menu { position: relative; }
-.menu-toggle { display: none; }
+.menu-icon { display: none; }
 nav {
   display: flex;
   align-items: center;
@@ -85,40 +93,36 @@ nav {
 }
 
 @media (max-width: 760px) {
-  .menu-toggle {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--card-background);
-    color: var(--primary-color);
-    font-size: 1.1rem;
-  }
-
   nav {
-    position: absolute;
-    z-index: 10;
-    top: calc(100% + 8px);
-    left: 0;
-    display: none;
-    min-width: 205px;
-    padding: 8px;
+    position: fixed;
+    z-index: 100;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    display: grid;
+    grid-template-columns: repeat(var(--menu-items), 1fr);
+    max-width: 540px;
+    margin: auto;
+    padding: 7px;
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--card-background);
-    box-shadow: 0 12px 30px var(--shadow-color);
-
-    &.open { display: grid; }
+    border-radius: 18px;
+    background: rgba(10, 20, 24, .96);
+    box-shadow: 0 10px 30px var(--shadow-color);
 
     .menu-link {
-      padding: 10px 12px;
-      font-size: .95rem;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 52px;
+      padding: 8px;
+      border-radius: 12px;
+      color: var(--secondary-text-color);
+      font-size: 1.35rem;
 
+      span { display: none; }
+      .menu-icon { display: block; }
       &.active::after { display: none; }
-      &.active { scale: 1; background: rgba(0, 198, 215, .12); border-radius: 4px; }
+      &.active { scale: 1; color: var(--primary-color); background: rgba(0, 198, 215, .16); }
     }
   }
 }

@@ -7,7 +7,9 @@ export async function isAuthenticated() {
 }
 
 export function isRouteAvailable(routeItem){ 
-  return !routeItem.meta?.requireAuth || !!useAuthStore().getUser
+  const authenticated = !!useAuthStore().getUser
+  if (routeItem.meta?.guestOnly) return !authenticated
+  return !routeItem.meta?.requireAuth || authenticated
 }
 
 

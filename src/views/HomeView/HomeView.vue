@@ -21,11 +21,12 @@ const monthSheets = computed(() => {
 })
 const recentSheets = computed(() => driver.sheets.slice(0, 5))
 const lastSheet = computed(() => driver.sheets[0])
-const lastMileage = computed(() => lastSheet.value?.results?.finalMileage ?? lastSheet.value?.values?.startMileage ?? '—')
-const lastFuel = computed(() => lastSheet.value?.results?.remainingFuel ?? '—')
+const lastMileage = computed(() => driver.latestVehicleStatus?.latestMileage ?? lastSheet.value?.results?.finalMileage ?? lastSheet.value?.values?.startMileage ?? '—')
+const lastFuel = computed(() => driver.latestVehicleStatus?.remainingFuel ?? lastSheet.value?.results?.remainingFuel ?? '—')
 const lastDepartureDate = computed(() => {
-  if (!lastSheet.value?.date) return '—'
-  return new Date(lastSheet.value.date).toLocaleDateString(locale.value === 'ua' ? 'uk-UA' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' })
+  const date = driver.latestVehicleStatus?.lastDepartureDate ?? lastSheet.value?.date
+  if (!date) return '—'
+  return new Date(date).toLocaleDateString(locale.value === 'ua' ? 'uk-UA' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' })
 })
 </script>
 

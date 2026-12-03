@@ -2,11 +2,15 @@
   <div class="container">
     <div class="header">
       <slot name="header">
-        <div>
+        <div class="left-section">
+          <router-link class="app-logo" :to="{ name: 'home' }" aria-label="Дорожній лист онлайн">
+            <img :src="appLogo" alt="Дорожній лист онлайн">
+            <span>Дорожній лист</span>
+          </router-link>
           <main-menu-component />
         </div>
         <div class="right-section">
-          <lang-section />
+          <vehicle-section />
           <user-section />
         </div>
       </slot>
@@ -32,8 +36,9 @@
 import MainMenuComponent from '@/components/MainMenuComponent.vue'
 import LoadingPage from '@/components/LoadingPage.vue'
 import ErrorPage from '@/components/ErrorPage.vue'
-import LangSection from '@/components/LangSection.vue'
+import VehicleSection from '@/components/VehicleSection.vue'
 import UserSection from '@/components/UserSection.vue'
+import appLogo from '@/assets/app-logo.png'
 
 import { computed } from 'vue'
 
@@ -85,6 +90,23 @@ const currentRoute = computed(() => useRoute())
       align-items: center;
       gap: 16px;
     }
+
+    .left-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-logo {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-color);
+      font-size: .9rem;
+      font-weight: 700;
+
+      img { width: 48px; height: 48px; object-fit: cover; border: 1px solid var(--primary-color); border-radius: 12px; background: #247378; }
+    }
   }
 
   .page-title {
@@ -104,12 +126,20 @@ const currentRoute = computed(() => useRoute())
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
   .container .header {
     gap: 10px;
 
     .right-section {
       gap: 8px;
     }
+
+    .left-section { gap: 8px; }
+    .app-logo { display: flex; }
+    .app-logo span { display: none; }
   }
 }
 </style>

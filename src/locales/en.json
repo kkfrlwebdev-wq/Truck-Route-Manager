@@ -46,6 +46,9 @@
     "settings": {
       "title": { "menu": "Settings", "page": "Templates and formulas" }
     },
+    "vehicles": {
+      "title": { "menu": "My vehicles", "page": "My vehicles" }
+    },
     "login": {
       "title": {
         "menu": "Login",
@@ -133,11 +136,13 @@
     "currentLanguage": "Current language"
   },
   "app": {
+    "about": { "eyebrow": "ONLINE ROUTE SHEET", "title": "Trip records without extra spreadsheets", "lead": "Create route sheets and track mileage and fuel for every vehicle in one place.", "sheetsTitle": "Route sheets", "sheetsText": "Calculate a trip using your formula and keep its history.", "vehiclesTitle": "Vehicles", "vehiclesText": "Separate templates, odometer readings and fuel balance for every vehicle.", "syncTitle": "Sync", "syncText": "Your data is stored in your profile and available on your devices.", "login": "Sign in to your account" },
     "dashboard": { "eyebrow": "DRIVER OVERVIEW", "title": "Route sheets", "subtitle": "Track trips and fuel consumption for the current month.", "newSheet": "New sheet", "signIn": "Sign in", "sheets": "Route sheets", "odometer": "Latest odometer reading", "fuelRemaining": "Fuel remaining", "lastDeparture": "Last departure", "lastSheet": "from the latest sheet", "thisMonth": "this month", "recent": "Recent route sheets", "allSheets": "All sheets →", "signInHistory": "Sign in to see your trip history.", "emptySheets": "No sheets yet. Create your first route sheet.", "quickActions": "Quick actions", "createSheet": "Create route sheet", "templates": "Configure templates", "archive": "Open archive", "mileage": "Mileage" },
-    "sheet": { "template": "Route sheet template", "noTemplate": "Create a template in settings first.", "refueled": "Refueled during this trip", "refueledAmount": "Amount refueled (L)", "result": "Result", "saved": "Route sheet saved.", "save": "Calculate and save", "required": "Fill in the “{field}” field.", "formulaError": "Check the formula for “{field}”.", "saveError": "Could not save the route sheet." },
+    "cabinet": { "privateProfile": "Personal driver profile", "vehicles": "My vehicles", "sheetsThisMonth": "Sheets this month", "distanceThisMonth": "Distance this month", "myVehicles": "My vehicles", "manageVehicles": "Add or edit vehicle details", "myHistory": "My trip history", "privateHistory": "Only your route sheets", "templates": "Vehicle template", "templateHint": "Fields and formula for the selected vehicle" },
+    "sheet": { "template": "Route sheet template", "noTemplate": "Create a template in settings first.", "departureDate": "Departure date", "refueled": "Refueled during this trip", "refueledAmount": "Amount refueled (L)", "result": "Result", "saved": "Route sheet saved.", "save": "Calculate and save", "required": "Fill in the “{field}” field.", "formulaError": "Check the formula for “{field}”.", "saveError": "Could not save the route sheet." },
     "list": { "from": "From", "to": "To", "sheets": "sheets", "empty": "There are no sheets in the selected period.", "mileage": "Mileage", "fuel": "Fuel used", "details": "Details →" },
-    "details": { "back": "← All route sheets", "missing": "Route sheet was not found or is still loading.", "eyebrow": "ROUTE SHEET", "input": "Entered values", "refueling": "Refueling during trip", "result": "Calculation result" },
-    "settings": { "new": "+ New template", "newName": "New template", "name": "Template name", "fields": "Template fields", "keys": "Formula keys: {keys}", "noKeys": "add fields", "input": "input", "addField": "Add field", "fieldName": "Name, e.g. Cargo", "fieldKey": "Formula key (optional)", "inputField": "Input field", "calculatedField": "Calculated field", "default": "Default value", "unit": "Unit: km, L, t", "required": "Required", "save": "Save template", "nameRequired": "Enter a field name.", "formulaRequired": "Enter a formula for the calculated field." }
+    "details": { "back": "← All route sheets", "missing": "Route sheet was not found or is still loading.", "eyebrow": "ROUTE SHEET", "input": "Entered values", "refueling": "Refueling during trip", "result": "Calculation result", "delete": "Delete", "deleteExpired": "Deletion is available only within 24 hours after the sheet was created." },
+    "settings": { "new": "+ New template", "newName": "New template", "name": "Template name", "fields": "Template fields", "keys": "Formula keys: {keys}", "noKeys": "add fields", "input": "input", "addField": "Add field", "fieldName": "Name, e.g. Cargo", "fieldKey": "Formula key (optional)", "inputField": "Input field", "calculatedField": "Calculated field", "default": "Default value", "unit": "Unit: km, L, t", "required": "Required", "save": "Save template", "saved": "Template saved", "nameRequired": "Enter a field name.", "formulaRequired": "Enter a formula for the calculated field.", "preset": "Template preset", "presetHint": "Changing the preset replaces the current fields and formulas. Then click Save template.", "customPreset": "Custom template", "customName": "My template", "language": "App language", "vehicles": "My vehicles: add or edit" }
   },
   "actionTitles": {
     "login": "Login",

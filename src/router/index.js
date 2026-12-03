@@ -5,8 +5,12 @@ import RouteSheetForm from '@/views/RouteSheetForm.vue'
 import SheetsList from '@/views/Driver/SheetsList.vue'
 import TemplateSettings from '@/views/Driver/TemplateSettings.vue'
 import SheetDetails from '@/views/Driver/SheetDetails.vue'
+import VehiclesPage from '@/views/Driver/VehiclesPage.vue'
+import CabinetView from '@/views/Driver/CabinetView.vue'
+import AboutView from '@/views/AboutView.vue'
 
 import { isAuthenticated, isRouteAvailable } from './helpers'
+import { useDriverStore } from '@/stores/driver'
 
 export const routes = [
   {
@@ -19,10 +23,16 @@ export const routes = [
     component: HomeView
   },
   {
+    path: '/about',
+    name: 'about',
+    meta: { requireAuth: false, guestOnly: true, useInMenu: true },
+    component: AboutView
+  },
+  {
     path: '/cabinet',
     name: 'cabinet',
     meta: { requireAuth: true, useInMenu: true },
-    component: HomeView
+    component: CabinetView
   },
    {
     path: '/sheet',
@@ -51,6 +61,7 @@ export const routes = [
     meta: { requireAuth: true, useInMenu: true },
     component: TemplateSettings
   },
+  { path: '/vehicles', name: 'vehicles', meta: { requireAuth: true, useInMenu: false }, component: VehiclesPage },
   {
     path: '/login',
     name: 'login',
@@ -78,8 +89,10 @@ export const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
+  const authenticated = await isAuthenticated()
+  if (to.meta?.guestOnly && authenticated) return { name: 'home' }
   if (to.meta?.requireAuth) {
-    if (!isAuthenticated())
+    if (!authenticated)
       return {
         name: 'login'
       }
@@ -88,6 +101,12 @@ router.beforeEach(async (to) => {
         name: 'page-not-found'
       }
     }
+  }
+  if (authenticated) {
+    const driver = useDriverStore()
+    await driver.initialize()
+    const hasVehicle = driver.vehicles.some((vehicle) => vehicle.plate)
+    if (!hasVehicle && to.name !== 'vehicles') return { name: 'vehicles' }
   }
 })
 

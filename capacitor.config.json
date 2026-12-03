@@ -1,5 +1,11 @@
 {
   "appId": "com.truckroutemanager.app",
-  "appName": "Truck Route Manager",
-  "webDir": "dist"
+  "appName": "Дорожній лист онлайн",
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
 }
