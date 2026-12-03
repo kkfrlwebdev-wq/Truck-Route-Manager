@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Truck Route Manager</string>
+    <string name="title_activity_main">Truck Route Manager</string>
+    <string name="package_name">com.truckroutemanager.app</string>
+    <string name="custom_url_scheme">com.truckroutemanager.app</string>
+</resources>

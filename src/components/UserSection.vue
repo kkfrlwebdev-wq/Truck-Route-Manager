@@ -50,4 +50,19 @@ function onLogout() {
     border-radius: 50%;
   }
 }
+
+@media (max-width: 760px) {
+  .user-section > span {
+    display: none;
+  }
+
+  .user-section {
+    gap: 6px;
+  }
+
+  .user-section img {
+    width: 34px;
+    height: 34px;
+  }
+}
 </style>

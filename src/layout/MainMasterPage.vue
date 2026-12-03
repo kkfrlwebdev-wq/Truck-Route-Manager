@@ -11,7 +11,7 @@
         </div>
       </slot>
     </div>
-    <h1 class="page-title">{{ $t(`pages.${currentRoute.name}.title.page`) }}</h1>
+    <h1 v-if="!hidePageTitle" class="page-title">{{ $t(`pages.${currentRoute.name}.title.page`) }}</h1>
     <div>
       <slot name="title"></slot>
     </div>
@@ -40,6 +40,13 @@ import { computed } from 'vue'
 import { useGeneralStore } from '@/stores/general'
 import { storeToRefs } from 'pinia'
 const generalStore = useGeneralStore()
+
+defineProps({
+  hidePageTitle: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const { isLoading, hasError } = storeToRefs(generalStore)
 
@@ -94,5 +101,15 @@ const currentRoute = computed(() => useRoute())
 
   }
 
+}
+
+@media (max-width: 760px) {
+  .container .header {
+    gap: 10px;
+
+    .right-section {
+      gap: 8px;
+    }
+  }
 }
 </style>

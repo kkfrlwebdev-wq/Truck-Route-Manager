@@ -1,19 +1,25 @@
 <template>
-  <nav>
-    <router-link
+  <div class="menu">
+    <button class="menu-toggle" type="button" :aria-expanded="isOpen" aria-label="Open navigation" @click="isOpen = !isOpen">
+      <font-awesome-icon :icon="['fas', isOpen ? 'xmark' : 'bars']" />
+    </button>
+    <nav :class="{ open: isOpen }">
+      <router-link
       v-for="routeItem in visibleMenuItems"
       :key="routeItem.name"
       :to="{ name: routeItem.name }"
       class="menu-link"
       active-class="active"
+      @click="isOpen = false"
     >
       {{ $t(`pages.${routeItem.name}.title.menu`) }}
     </router-link>
-  </nav>
+    </nav>
+  </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { routes } from '@/router'
 import { isRouteAvailable } from '@/router/helpers.js'
@@ -34,9 +40,13 @@ const visibleMenuItems = computed(() => {
   checkRoutesList(routes, menuItemsRoutes)
   return menuItemsRoutes
 })
+
+const isOpen = ref(false)
 </script>
 
 <style lang="scss" scoped>
+.menu { position: relative; }
+.menu-toggle { display: none; }
 nav {
   display: flex;
   align-items: center;
@@ -72,25 +82,43 @@ nav {
     }
   }
 
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+}
 
-    .menu-link {
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--card-background);
+    color: var(--primary-color);
+    font-size: 1.1rem;
   }
 
-  @media (max-width: 600px) {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+  nav {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 8px);
+    left: 0;
+    display: none;
+    min-width: 205px;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-background);
+    box-shadow: 0 12px 30px var(--shadow-color);
+
+    &.open { display: grid; }
 
     .menu-link {
-      padding: 8px;
-      font-size: 1rem;
+      padding: 10px 12px;
+      font-size: .95rem;
+
+      &.active::after { display: none; }
+      &.active { scale: 1; background: rgba(0, 198, 215, .12); border-radius: 4px; }
     }
   }
 }

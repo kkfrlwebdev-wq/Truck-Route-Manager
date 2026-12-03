@@ -37,6 +37,15 @@
         "empty-list": "No visits"
       }
     },
+    "cabinet": {
+      "title": { "menu": "My cabinet", "page": "My cabinet" }
+    },
+    "sheets": {
+      "title": { "menu": "My sheets", "page": "Route sheets" }
+    },
+    "settings": {
+      "title": { "menu": "Settings", "page": "Templates and formulas" }
+    },
     "login": {
       "title": {
         "menu": "Login",
@@ -122,6 +131,13 @@
   "messages": {
     "welcome": "Welcome",
     "currentLanguage": "Current language"
+  },
+  "app": {
+    "dashboard": { "eyebrow": "DRIVER OVERVIEW", "title": "Route sheets", "subtitle": "Track trips and fuel consumption for the current month.", "newSheet": "New sheet", "signIn": "Sign in", "sheets": "Route sheets", "odometer": "Latest odometer reading", "fuelRemaining": "Fuel remaining", "lastDeparture": "Last departure", "lastSheet": "from the latest sheet", "thisMonth": "this month", "recent": "Recent route sheets", "allSheets": "All sheets →", "signInHistory": "Sign in to see your trip history.", "emptySheets": "No sheets yet. Create your first route sheet.", "quickActions": "Quick actions", "createSheet": "Create route sheet", "templates": "Configure templates", "archive": "Open archive", "mileage": "Mileage" },
+    "sheet": { "template": "Route sheet template", "noTemplate": "Create a template in settings first.", "refueled": "Refueled during this trip", "refueledAmount": "Amount refueled (L)", "result": "Result", "saved": "Route sheet saved.", "save": "Calculate and save", "required": "Fill in the “{field}” field.", "formulaError": "Check the formula for “{field}”.", "saveError": "Could not save the route sheet." },
+    "list": { "from": "From", "to": "To", "sheets": "sheets", "empty": "There are no sheets in the selected period.", "mileage": "Mileage", "fuel": "Fuel used", "details": "Details →" },
+    "details": { "back": "← All route sheets", "missing": "Route sheet was not found or is still loading.", "eyebrow": "ROUTE SHEET", "input": "Entered values", "refueling": "Refueling during trip", "result": "Calculation result" },
+    "settings": { "new": "+ New template", "newName": "New template", "name": "Template name", "fields": "Template fields", "keys": "Formula keys: {keys}", "noKeys": "add fields", "input": "input", "addField": "Add field", "fieldName": "Name, e.g. Cargo", "fieldKey": "Formula key (optional)", "inputField": "Input field", "calculatedField": "Calculated field", "default": "Default value", "unit": "Unit: km, L, t", "required": "Required", "save": "Save template", "nameRequired": "Enter a field name.", "formulaRequired": "Enter a formula for the calculated field." }
   },
   "actionTitles": {
     "login": "Login",

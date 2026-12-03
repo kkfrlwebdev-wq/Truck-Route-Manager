@@ -19,6 +19,4 @@ const app = initializeApp(firebaseConfig)
 
 export const auth = getAuth(app)
 
-const db = initializeFirestore(app, {}, 'default')
-
-export default db
+export default initializeFirestore(app, {}, 'default')

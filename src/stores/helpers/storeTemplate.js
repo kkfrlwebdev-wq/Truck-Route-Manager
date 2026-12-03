@@ -3,7 +3,7 @@ import DbOperations from './DbOperations'
 import { ref, computed } from 'vue'
 
 export default function getStoreTemplate(collectionTitle, generalApiOperation,dbTitle) {
-  const collectionDB = new DbOperations(dbTitle)
+  const collectionDB = new DbOperations(dbTitle || collectionTitle)
 
   const itemsList = ref(null)
   const currentItem = ref(null)

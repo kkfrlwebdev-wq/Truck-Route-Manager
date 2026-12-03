@@ -2,6 +2,9 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView/HomeView.vue'
 import LoginPage from '@/views/LoginPage.vue'
 import RouteSheetForm from '@/views/RouteSheetForm.vue'
+import SheetsList from '@/views/Driver/SheetsList.vue'
+import TemplateSettings from '@/views/Driver/TemplateSettings.vue'
+import SheetDetails from '@/views/Driver/SheetDetails.vue'
 
 import { isAuthenticated, isRouteAvailable } from './helpers'
 
@@ -15,6 +18,12 @@ export const routes = [
     },
     component: HomeView
   },
+  {
+    path: '/cabinet',
+    name: 'cabinet',
+    meta: { requireAuth: true, useInMenu: true },
+    component: HomeView
+  },
    {
     path: '/sheet',
     name: 'sheet',
@@ -24,6 +33,24 @@ export const routes = [
     },
     component:RouteSheetForm
     },
+  {
+    path: '/sheets',
+    name: 'sheets',
+    meta: { requireAuth: true, useInMenu: true },
+    component: SheetsList
+  },
+  {
+    path: '/sheets/:id',
+    name: 'sheet-details',
+    meta: { requireAuth: true, useInMenu: false },
+    component: SheetDetails
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    meta: { requireAuth: true, useInMenu: true },
+    component: TemplateSettings
+  },
   {
     path: '/login',
     name: 'login',
